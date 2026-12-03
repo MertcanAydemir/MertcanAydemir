@@ -10,8 +10,7 @@
 
 <p align="center">
   <a href="mailto:mertcanaydemir973@gmail.com"><img src="https://img.shields.io/badge/E--posta-0b1020?style=for-the-badge&logo=gmail&logoColor=7dd3fc" alt="E-posta"></a>
-  <!-- LinkedIn adresini ekle: -->
-  <a href="https://www.linkedin.com/in/KULLANICI_ADIN"><img src="https://img.shields.io/badge/LinkedIn-0b1020?style=for-the-badge&logo=linkedin&logoColor=7dd3fc" alt="LinkedIn"></a>
+  <a href="https://www.linkedin.com/in/mertcan-aydemir-2b6b29387/"><img src="https://img.shields.io/badge/LinkedIn-0b1020?style=for-the-badge&logo=linkedin&logoColor=7dd3fc" alt="LinkedIn"></a>
 </p>
 
 ---
@@ -35,10 +34,35 @@ class Mertcan:
 
 ### 🧰 Teknolojiler
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,cs,js,react,html,css,tailwind&theme=dark" alt="Diller ve web"><br>
-  <img src="https://skillicons.dev/icons?i=sqlite,mysql,qt,matlab,git,github,vscode&theme=dark" alt="Veri ve araçlar">
-</p>
+<table align="center">
+  <tr>
+    <td align="center" width="150"><b>Diller</b></td>
+    <td><img src="https://skillicons.dev/icons?i=py,cs,js,html,css,matlab&theme=dark&perline=8" alt="Python, C#, JavaScript, HTML, CSS, MATLAB"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Masaüstü</b></td>
+    <td><img src="https://skillicons.dev/icons?i=qt&theme=dark" alt="Qt"><br>
+      <img src="https://img.shields.io/badge/PyQt5-0b1020?style=flat-square&logo=qt&logoColor=7dd3fc" alt="PyQt5"> <img src="https://img.shields.io/badge/QSS%20(arayüz%20teması)-0b1020?style=flat-square" alt="QSS (arayüz teması)"> <img src="https://img.shields.io/badge/Werkzeug-0b1020?style=flat-square" alt="Werkzeug"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Veri &amp; Veritabanı</b></td>
+    <td><img src="https://skillicons.dev/icons?i=sqlite,mysql&theme=dark" alt="SQLite, SQL"><br>
+      <img src="https://img.shields.io/badge/SQLAlchemy-0b1020?style=flat-square&logo=sqlalchemy&logoColor=7dd3fc" alt="SQLAlchemy"> <img src="https://img.shields.io/badge/pandas-0b1020?style=flat-square&logo=pandas&logoColor=7dd3fc" alt="pandas"> <img src="https://img.shields.io/badge/Excel%20aktarımı-0b1020?style=flat-square" alt="Excel aktarımı"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Yapay Zekâ &amp; Analiz</b></td>
+    <td><img src="https://img.shields.io/badge/OCR-0b1020?style=flat-square" alt="OCR"> <img src="https://img.shields.io/badge/Regresyon%20analizi-0b1020?style=flat-square" alt="Regresyon analizi"> <img src="https://img.shields.io/badge/Nümerik%20analiz-0b1020?style=flat-square" alt="Nümerik analiz"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Web</b></td>
+    <td><img src="https://skillicons.dev/icons?i=react,tailwind,npm&theme=dark" alt="React, Tailwind CSS, npm"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Araçlar</b></td>
+    <td><img src="https://skillicons.dev/icons?i=git,github,githubactions,vscode&theme=dark" alt="Git, GitHub, GitHub Actions, VS Code"><br>
+      <img src="https://img.shields.io/badge/Autodesk%20Fusion-0b1020?style=flat-square&logo=autodesk&logoColor=7dd3fc" alt="Autodesk Fusion"></td>
+  </tr>
+</table>
 
 ### 🚀 Öne çıkan çalışmalar
 
@@ -72,8 +96,8 @@ class Mertcan:
 ### 📈 GitHub'da
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=MertcanAydemir&show_icons=true&hide_border=true&bg_color=0b1020&title_color=a78bfa&icon_color=7dd3fc&text_color=cbd5e1&rank_icon=github" alt="GitHub istatistikleri">
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MertcanAydemir&layout=compact&hide_border=true&bg_color=0b1020&title_color=a78bfa&text_color=cbd5e1&langs_count=6" alt="En çok kullanılan diller">
+  <img src="https://raw.githubusercontent.com/MertcanAydemir/MertcanAydemir/output/stats.svg" alt="GitHub istatistikleri">
+  <img src="https://raw.githubusercontent.com/MertcanAydemir/MertcanAydemir/output/langs.svg" alt="En çok kullanılan diller">
 </p>
 
 <p align="center">
