@@ -1,4 +1,4 @@
-name: Yılan animasyonu
+name: Profil kartları ve yılan
 
 on:
   schedule:
@@ -22,6 +22,103 @@ jobs:
           outputs: |
             dist/snake.svg
             dist/snake-dark.svg?palette=github-dark&color_snake=#a78bfa&color_dots=#161b22,#1e3a5f,#2563eb,#7dd3fc,#a78bfa
+
+      - name: İstatistik ve dil kartlarını üret
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: |
+          cat > /tmp/stats.py <<'PY'
+          """Profil için istatistik ve dil kartlarını (SVG) üretir. GitHub Actions içinde çalışır."""
+          import json, os, sys, urllib.request
+          from html import escape
+
+          USER = os.environ.get("GH_USER", "MertcanAydemir")
+          TOKEN = os.environ.get("GITHUB_TOKEN", "")
+          OUT = sys.argv[1] if len(sys.argv) > 1 else "dist"
+
+          def api(url, data=None):
+              req = urllib.request.Request(url, data=json.dumps(data).encode() if data else None,
+                                           headers={"Authorization": f"Bearer {TOKEN}", "User-Agent": USER,
+                                                    "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.load(r)
+
+          def collect():
+              repos = [r for r in api(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner")
+                       if not r["fork"]]
+              langs = {}
+              for r in repos:
+                  if r["name"].lower() == USER.lower():
+                      continue
+                  try:
+                      for k, v in api(r["languages_url"]).items():
+                          langs[k] = langs.get(k, 0) + v
+                  except Exception:
+                      pass
+              commits = contrib = None
+              try:
+                  q = {"query": 'query{user(login:"%s"){contributionsCollection{totalCommitContributions '
+                                'contributionCalendar{totalContributions}}}}' % USER}
+                  c = api("https://api.github.com/graphql", q)["data"]["user"]["contributionsCollection"]
+                  commits, contrib = c["totalCommitContributions"], c["contributionCalendar"]["totalContributions"]
+              except Exception as e:
+                  print("GraphQL atlandı:", e)
+              return {"repos": len(repos), "stars": sum(r["stargazers_count"] for r in repos),
+                      "commits": commits, "contrib": contrib, "langs": langs}
+
+          BG = '''<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#111a33"/></linearGradient>
+          <linearGradient id="tx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          <style>.t{font-family:'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif}.m{font-family:Consolas,'Courier New',monospace}
+          .r{opacity:0;animation:f .6s ease-out forwards}@keyframes f{to{opacity:1}}</style>'''
+
+          def card(w, h, title, body):
+              return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{BG}'
+                      f'<rect width="{w}" height="{h}" rx="14" fill="url(#bg)" stroke="#1f2a44"/>'
+                      f'<text x="24" y="38" class="t" font-size="17" font-weight="700" fill="url(#tx)">{escape(title)}</text>'
+                      f'{body}</svg>')
+
+          def stats_svg(d):
+              rows = [("Herkese açık repo", d["repos"]), ("Toplam yıldız", d["stars"]),
+                      ("Commit (son 1 yıl)", d["commits"]), ("Katkı (son 1 yıl)", d["contrib"])]
+              body = ""
+              for i, (k, v) in enumerate(rows):
+                  y = 78 + i * 30
+                  body += (f'<g class="r" style="animation-delay:{i*0.15:.2f}s">'
+                           f'<circle cx="30" cy="{y-5}" r="4" fill="#a78bfa"/>'
+                           f'<text x="44" y="{y}" class="t" font-size="14" fill="#cbd5e1">{k}</text>'
+                           f'<text x="326" y="{y}" class="m" font-size="15" font-weight="700" fill="#7dd3fc" text-anchor="end">'
+                           f'{"—" if v is None else v}</text></g>')
+              return card(350, 200, "📊 GitHub istatistikleri", body)
+
+          COLORS = ["#7dd3fc", "#a78bfa", "#60a5fa", "#c4b5fd", "#38bdf8", "#818cf8"]
+
+          def langs_svg(d):
+              top = sorted(d["langs"].items(), key=lambda x: -x[1])[:6]
+              tot = sum(v for _, v in top) or 1
+              body, x = "", 24
+              for i, (k, v) in enumerate(top):
+                  wpx = 302 * v / tot
+                  body += f'<rect x="{x:.1f}" y="56" width="{max(wpx,1):.1f}" height="10" fill="{COLORS[i]}"/>'
+                  x += wpx
+              body = f'<clipPath id="c"><rect x="24" y="56" width="302" height="10" rx="5"/></clipPath><g clip-path="url(#c)">{body}</g>'
+              for i, (k, v) in enumerate(top):
+                  cx, cy = 24 + (i % 2) * 160, 98 + (i // 2) * 30
+                  body += (f'<g class="r" style="animation-delay:{i*0.12:.2f}s"><circle cx="{cx+5}" cy="{cy-5}" r="5" fill="{COLORS[i]}"/>'
+                           f'<text x="{cx+16}" y="{cy}" class="t" font-size="13" fill="#cbd5e1">{escape(k)} '
+                           f'<tspan class="m" fill="#64748b">%{100*v/tot:.1f}</tspan></text></g>')
+              if not top:
+                  body = '<text x="24" y="90" class="t" font-size="14" fill="#64748b">Henüz dil verisi yok</text>'
+              return card(350, 200, "🧠 En çok kullandığım diller", body)
+
+          if __name__ == "__main__":
+              d = json.load(open(os.environ["STATS_JSON"])) if os.environ.get("STATS_JSON") else collect()
+              print(json.dumps({k: v for k, v in d.items() if k != "langs"}), d["langs"])
+              os.makedirs(OUT, exist_ok=True)
+              open(f"{OUT}/stats.svg", "w", encoding="utf-8").write(stats_svg(d))
+              open(f"{OUT}/langs.svg", "w", encoding="utf-8").write(langs_svg(d))
+          PY
+          python3 /tmp/stats.py dist
 
       - name: output dalına yayınla
         env:
