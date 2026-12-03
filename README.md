@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="mailto:mertcanaydemir973@gmail.com"><img src="https://img.shields.io/badge/E--posta-0b1020?style=for-the-badge&logo=gmail&logoColor=7dd3fc" alt="E-posta"></a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mertcanaydemir973@gmail.com" title="mertcanaydemir973@gmail.com"><img src="https://img.shields.io/badge/mertcanaydemir973%40gmail.com-0b1020?style=for-the-badge&logo=gmail&logoColor=7dd3fc" alt="E-posta: mertcanaydemir973@gmail.com"></a>
   <a href="https://www.linkedin.com/in/mertcan-aydemir-2b6b29387/"><img src="https://img.shields.io/badge/LinkedIn-0b1020?style=for-the-badge&logo=linkedin&logoColor=7dd3fc" alt="LinkedIn"></a>
 </p>
 
